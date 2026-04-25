@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Développeuse Logiciel</title>
+<meta name="description" content="CV de développeuse logiciel – React, Node.js, Java, PostgreSQL">
+
+<!-- Open Graph (aperçu LinkedIn) -->
+<meta property="og:title" content="CV – Développeuse Logiciel">
+<meta property="og:description" content="Développeuse logiciel en formation (AEC), 13 ans d'expérience en systèmes informatiques. Stack : React, Node.js, Java, PostgreSQL.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --accent: #2563a8;
+    --accent-light: #dbeafe;
+    --muted: #64748b;
+    --rule: #cbd5e1;
+    --bg: #f8fafc;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  /* ── BARRE DE NAVIGATION (web only) ── */
+  .nav-bar {
+    background: var(--ink);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-bar a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 9pt;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 12px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-bar a:hover { background: #ffffff15; color: #fff; }
+
+  .nav-bar .btn-dl {
+    background: var(--accent);
+    color: white !important;
+    font-weight: 500;
+  }
+
+  .nav-bar .btn-dl:hover { background: #1d4ed8; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 210mm;
+    margin: 24px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 36px 44px 30px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: end;
+  }
+
+  .header-name h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28pt;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #ffffff;
+  }
+
+  .header-name .title {
+    font-size: 11pt;
+    font-weight: 400;
+    color: #94a3b8;
+    margin-top: 5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .header-contact {
+    text-align: right;
+    font-size: 9pt;
+    color: #94a3b8;
+    line-height: 1.9;
+  }
+
+  .header-contact a {
+    color: #7dd3fc;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .header-contact a:hover { color: #fff; }
+
+  .accent-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, #60a5fa 60%, #dbeafe 100%);
+  }
+
+  /* ── BODY LAYOUT ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+  }
+
+  .main { padding: 30px 36px 36px; }
+  .sidebar { padding: 30px 24px 36px; background: #f1f5f9; border-left: 1px solid var(--rule); }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 26px; }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 1.5px solid var(--accent-light);
+    padding-bottom: 5px;
+    margin-bottom: 14px;
+  }
+
+  .profile p { font-size: 10pt; color: #334155; line-height: 1.7; }
+
+  /* ── EXPERIENCE ── */
+  .job { margin-bottom: 16px; }
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .job-title { font-weight: 600; font-size: 10.5pt; color: var(--ink); }
+  .job-date { font-size: 8.5pt; color: var(--muted); white-space: nowrap; }
+  .job-org { font-size: 9.5pt; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
+  .job ul { padding-left: 0; }
+  .job li {
+    font-size: 9.5pt; color: #475569; margin-bottom: 4px;
+    list-style: none; position: relative; padding-left: 14px;
+  }
+  .job li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 8pt; top: 1px; }
+
+  /* ── PROJECTS ── */
+  .project { margin-bottom: 16px; }
+  .project-name { font-weight: 600; font-size: 10pt; color: var(--ink); }
+  .project-stack { display: flex; gap: 5px; flex-wrap: wrap; margin: 5px 0 6px; }
+  .tag {
+    font-size: 7.5pt; background: var(--accent-light); color: var(--accent);
+    padding: 2px 8px; border-radius: 20px; font-weight: 500;
+  }
+  .project-desc { font-size: 9pt; color: #475569; line-height: 1.6; }
+
+  /* ── FORMATION ── */
+  .edu { margin-bottom: 13px; }
+  .edu-degree { font-weight: 600; font-size: 10pt; color: var(--ink); }
+  .edu-school { font-size: 9pt; color: var(--accent); font-weight: 500; }
+  .edu-date { font-size: 8.5pt; color: var(--muted); }
+
+  /* ── SIDEBAR ── */
+  .sb-section { margin-bottom: 22px; }
+  .sb-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 9.5pt; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    border-bottom: 1.5px solid #bfdbfe;
+    padding-bottom: 4px; margin-bottom: 10px;
+  }
+
+  .skill-group { margin-bottom: 9px; }
+  .skill-label { font-size: 8pt; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill {
+    font-size: 8pt; background: var(--white); color: #334155;
+    padding: 2px 8px; border-radius: 20px; border: 1px solid #cbd5e1;
+  }
+
+  .lang-item { margin-bottom: 9px; }
+  .lang-name { font-size: 9pt; font-weight: 500; color: var(--ink); }
+  .lang-level { font-size: 8pt; color: var(--muted); }
+  .lang-bar { height: 3px; background: #e2e8f0; border-radius: 2px; margin-top: 4px; }
+  .lang-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), #60a5fa); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .nav-bar { justify-content: center; }
+    .page { margin: 0; border-radius: 0; }
+    .header { grid-template-columns: 1fr; padding: 24px 20px 20px; }
+    .header-contact { text-align: left; }
+    .body { grid-template-columns: 1fr; }
+    .sidebar { border-left: none; border-top: 1px solid var(--rule); }
+    .main { padding: 20px; }
+    .sidebar { padding: 20px; }
+    .header-name h1 { font-size: 20pt; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-bar { display: none; }
+    body { background: white; font-size: 9.5pt; }
+    .page { margin: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRE DE NAVIGATION -->
+<div class="nav-bar">
+  <a href="mailto:votre.email@mail.com">✉ Me contacter</a>
+  <a href="https://github.com/votre-profil" target="_blank">GitHub</a>
+  <a href="https://linkedin.com/in/votre-profil" target="_blank">LinkedIn</a>
+  <a href="#" onclick="window.print()" class="btn-dl">⬇ Télécharger PDF</a>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-name">
+      <h1>SONIA<br>MHIMDI</h1>
+      <div class="title">Développeuse Logiciel · Candidate AEC</div>
+    </div>
+    <div class="header-contact">
+      <div>📍 Montréal, Québec</div>
+      <div>📞 +1 (514) 977-6043</div>
+      <div>✉ <a href="mailto:sonia.mhimdi.klai@gmail.com">sonia.mhimdi.klai@gmail.com</a></div>
+      <div><a href="https://github.com/soniamhimdi" target="_blank">github.com/soniamhimdi</a></div>
+      <div><a href="https://linkedin.com/in/sonia-mhimdi-klai" target="_blank">linkedin.com/in/sonia-mhimdi-klai</a></div>
+    </div>
+  </div>
+  <div class="accent-bar"></div>
+
+  <!-- BODY -->
+  <div class="body">
+    <div class="main">
+
+      <div class="section profile">
+        <div class="section-title">Profil</div>
+        <p>Développeuse logiciel en formation (AEC, Collège de Maisonneuve), je recherche un stage pour mettre en pratique mes compétences en développement web et applicatif. Mon parcours de 13 ans en exploitation de systèmes informatiques en temps réel m'a forgé une rigueur analytique et une aptitude solide à la gestion d'incidents. Je m'adapte rapidement aux nouvelles technologies et m'intègre aisément au sein d'équipes Agile.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Projets Techniques</div>
+
+        <div class="project">
+          <div class="project-name">ReLire – Marketplace C2C de livres d'occasion</div>
+          <div class="project-stack">
+            <span class="tag">React</span><span class="tag">Node.js</span>
+            <span class="tag">Express</span><span class="tag">API REST</span><span class="tag">PostgreSQL</span>
+          </div>
+          <div class="project-desc">Application web full stack permettant l'achat et la vente de livres entre particuliers. Conception de l'API REST, mise en place de l'authentification JWT et gestion complète des opérations CRUD.</div>
+        </div>
+
+        <div class="project">
+          <div class="project-name">FilmSerieTrackerFX – Suivi de films &amp; séries</div>
+          <div class="project-stack">
+            <span class="tag">JavaFX</span><span class="tag">Spring Boot</span>
+            <span class="tag">PostgreSQL</span><span class="tag">Architecture MVC</span><span class="tag">Neon</span>
+          </div>
+          <div class="project-desc">Application desktop JavaFX suivant le patron MVC, connectée à une API Spring Boot avec base de données PostgreSQL hébergée sur Neon. Gestion des listes de visionnage, notes et statuts.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Expérience Professionnelle</div>
+        <div class="job">
+          <div class="job-header">
+            <div class="job-title">Technicienne Supérieure en Informatique</div>
+            <div class="job-date">2011 – 2024</div>
+          </div>
+          <div class="job-org">Agence Tunisienne de Solidarité · Tunis, Tunisie</div>
+          <ul>
+            <li>Exploitation et supervision de systèmes informatiques en temps réel dans un environnement à haute disponibilité</li>
+            <li>Gestion proactive de la sécurité des systèmes (surveillance des accès, application des politiques de sécurité)</li>
+            <li>Analyse, diagnostic et résolution d'incidents techniques dans des délais contraints</li>
+            <li>Rédaction de documentation technique et support utilisateurs (formation incluse)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Formation</div>
+        <div class="edu">
+          <div class="edu-degree">AEC – Développement de logiciels</div>
+          <div class="edu-school">Collège de Maisonneuve · Montréal</div>
+          <div class="edu-date">2025 – présent</div>
+        </div>
+        <div class="edu">
+          <div class="edu-degree">Ingénierie en Génie Logiciel <span style="font-weight:400;color:#64748b;">(21 crédits complétés)</span></div>
+          <div class="edu-school">ESPRIT · Tunis</div>
+          <div class="edu-date">2014 – 2018</div>
+        </div>
+        <div class="edu">
+          <div class="edu-degree">DUT – Systèmes Électroniques</div>
+          <div class="edu-school">Institut Supérieur des Technologies Médicales de Tunis</div>
+          <div class="edu-date">2007</div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+
+    <div class="sidebar">
+
+      <div class="sb-section">
+        <div class="sb-title">Compétences</div>
+        <div class="skill-group">
+          <div class="skill-label">Langages</div>
+          <div class="skill-pills">
+            <span class="pill">Python</span><span class="pill">Java</span>
+            <span class="pill">JavaScript</span><span class="pill">SQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Frontend</div>
+          <div class="skill-pills">
+            <span class="pill">React</span><span class="pill">Next.js</span><span class="pill">JavaFX</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Backend</div>
+          <div class="skill-pills">
+            <span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">Spring Boot</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Bases de données</div>
+          <div class="skill-pills">
+            <span class="pill">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">SQLite</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">DevOps & Outils</div>
+          <div class="skill-pills">
+            <span class="pill">Docker</span><span class="pill">Git / GitHub</span><span class="pill">VS Code</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Systèmes & Sécu.</div>
+          <div class="skill-pills">
+            <span class="pill">Linux</span><span class="pill">Windows</span>
+            <span class="pill">SSL/TLS</span><span class="pill">OWASP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Méthodes</div>
+          <div class="skill-pills">
+            <span class="pill">Agile/SCRUM</span><span class="pill">MVC</span>
+            <span class="pill">REST API</span><span class="pill">SDLC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Langues</div>
+        <div class="lang-item">
+          <div class="lang-name">Français</div>
+          <div class="lang-level">Avancé (C1)</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:85%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Anglais</div>
+          <div class="lang-level">Intermédiaire (B2)</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:55%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">Arabe</div>
+          <div class="lang-level">Langue maternelle</div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <div class="sb-title">Atouts</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <span style="font-size:9pt; color:#334155;">✓ Rigueur &amp; autonomie</span>
+          <span style="font-size:9pt; color:#334155;">✓ Apprentissage rapide</span>
+          <span style="font-size:9pt; color:#334155;">✓ Travail en équipe</span>
+          <span style="font-size:9pt; color:#334155;">✓ Gestion d'incidents</span>
+          <span style="font-size:9pt; color:#334155;">✓ Résolution de problèmes</span>
+        </div>
+      </div>
+
+    </div><!-- /sidebar -->
+  </div><!-- /body -->
+</div><!-- /page -->
+</body>
+</html>
